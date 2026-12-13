@@ -1,4 +1,4 @@
-# Workflow-Templates
+# Workflow templates
 
 This repository contains reusable GitHub Actions workflow templates to simplify CI/CD setup across projects. These templates can be used via the `uses:` keyword in your workflows to share and centralize build logic like Docker image building and publishing.
 
@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   docker-build:
-    uses: wtb04/Workflow-Templates/.github/workflows/docker-build-and-push-github.yml@main
+    uses: wtb04/workflow-templates/.github/workflows/docker-build-and-push-github.yml@main
     with:
       image-name: {Imagename}
       dockerfile: {Dockerfile location}
@@ -61,7 +61,7 @@ job after `docker-build-and-push-github.yml`:
 ```yaml
   deploy:
     needs: docker-build
-    uses: wtb04/Workflow-Templates/.github/workflows/docker-watchtower-signal-update.yml@main
+    uses: wtb04/workflow-templates/.github/workflows/docker-watchtower-signal-update.yml@main
     with:
       watchtower_base_url: https://{watchtower host}
     secrets:
